@@ -1,0 +1,63 @@
+# Fermat Prime Ranks (Release 1): Proof Progress
+
+Manuscript: [Zenodo 10.5281/zenodo.24682604](https://doi.org/10.5281/zenodo.24682604) (v1.0, `7e837f68`) and `hensel-digit-factoring/DRAFT.md` (`63908fb`).
+Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declarations in `comparator.json`). All other theorems, corollaries, and appendices are excluded from Release 1.
+
+## Milestones
+
+| Milestone | Status | Short comment |
+| --- | --- | --- |
+| P3-M0 — Contract & `Challenge.lean` freeze | Completed | `fermat-prime-rank-palomar` scaffolded on `v4.35.0` + `mathlib@56a00585` + `PNT+@2c476fa6`; `Challenge.lean` compiles with `Mathlib` only. |
+| P3-M1 — Exact semiprime & prefix algebra | Completed | Unconditional `(1.1)`, `(1.2)`, `(1.11)`, and `(5.1)` proved (`Root 1`) with standard axioms only. |
+| P3-M2 — Ordinal cohort transfer & `MediumPNT` mass | In progress | `2K` cohort-transfer lemma (`P3-T4`) proved with standard axioms; `MediumPNT` `π - li` adapter (`P3-T5`) next. |
+| P3-M3 — Bit-cell crossing & integral assembly | Not started | Theorem 2(2) miss law `(1.14)` (Root 2) and Theorem 2(3) excess `(1.15)` (Root 3). |
+| P3-M4 — Palomar verification & handoff | Not started | Colima NanoDa/Comparator, hosted `palomar-standard-v1`, Verso render, fidelity audit. |
+
+## Tasks
+
+| Task | Status | Short comment |
+| --- | --- | --- |
+| `P3-T1` Scaffold `fermat-prime-rank-palomar` & freeze `Challenge.lean` | Completed | Built cleanly (`Mathlib`-only imports, `0` definition holes). |
+| `P3-T2` Prove odd-semiprime irrationality & exact step count `(1.1)`–`(1.2)` | Completed | `FermatRank/ExactStep.lean` built with `0` warnings and standard axioms. |
+| `P3-T3` Prove exact prefix cutoff `q ≤ Q_ℓ(p)` `(1.11)` & ordinal `(5.1)` | Completed | `FermatRank/PrefixCutoff.lean` closes Root 1 (`fermatStep_and_prefixCutoff_iff`, standard axioms). |
+| `P3-T4` Prove finite `2K` ordinal cohort-comparison lemma | Completed | `FermatRank/CohortTransfer.lean` proves `cohort_symmDiff_card_le` with standard axioms. |
+| `P3-T5` Connect `MediumPNT` + partial summation for `π - li` | Pending | Owner: `FermatRank/CohortPrimeMass.lean`. |
+| `P3-T6` Prove bit-cell coordinate crossing `t_ℓ(α)` `(1.13)` & `(5.3)` | Pending | Owner: `FermatRank/BitCellCrossing.lean`. |
+| `P3-T7` Assemble Theorem 2(2) miss law `(1.14)` (`Root 2`) | Pending | Owner: `FermatRank/MissLaw.lean`. |
+| `P3-T8` Assemble Theorem 2(3) post-window excess `(1.15)` (`Root 3`) | Pending | Owner: `FermatRank/PostWindowExcess.lean`. |
+| `P3-T9` Run Colima NanoDa/Comparator + hosted `palomar-standard-v1` + render | Pending | Verify standard axioms, `0` `sorry`, `0` `native_decide`, and Challenge render. |
+| `P3-T10` Independent statement review & `HANDOFF-ONLY` packet | Pending | Final gate before author Palomar submission. |
+
+## Proof dependency hierarchy (Release 1 cone only)
+
+```mermaid
+graph BT
+  S3[Semiprime parity, bit length l, W_l and critical constant c_*]
+  A3[Irrationality of sqrt pq and floor-ceiling parity algebra 1.1]
+  B3[Integer radicand inequality q <= Q_l p 1.11 and ordinal count 5.1]
+  R3_1[Root 1: fermatStep_and_prefixCutoff_iff]
+  C3[Finite 2K ordinal cohort-transfer lemma]
+  D3[MediumPNT and partial summation for pi - li]
+  G3[Explicit ShortIntervalPrimeGrid 5.2 hypothesis]
+  E3[Bit-cell coordinate tau and smooth crossing t_l alpha 5.3]
+  R3_2[Root 2: bitCellMissProb_asymptotic]
+  T3[Bounded exceptional-tail scan hypothesis]
+  F3[Post-prefix step formula U and integral evaluation]
+  R3_3[Root 3: bitCellPostWindowExcess_asymptotic]
+  S3 --> A3
+  A3 --> B3
+  B3 --> R3_1
+  S3 --> C3
+  B3 --> E3
+  C3 --> R3_2
+  D3 --> R3_2
+  G3 --> R3_2
+  E3 --> R3_2
+  B3 --> F3
+  E3 --> F3
+  C3 --> F3
+  D3 --> F3
+  G3 --> F3
+  T3 --> F3
+  F3 --> R3_3
+```
