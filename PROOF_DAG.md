@@ -9,8 +9,8 @@ Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declaratio
 | --- | --- | --- |
 | P3-M0 — Contract & `Challenge.lean` freeze | Completed | `fermat-prime-rank-palomar` scaffolded on `v4.35.0` + `mathlib@56a00585` + `PNT+@2c476fa6`; `Challenge.lean` compiles with `Mathlib` only. |
 | P3-M1 — Exact semiprime & prefix algebra | Completed | Unconditional `(1.1)`, `(1.2)`, `(1.11)`, and `(5.1)` proved (`Root 1`) with standard axioms only. |
-| P3-M2 — Ordinal cohort transfer & `MediumPNT` mass | In progress | `2K` cohort-transfer lemma (`P3-T4`) proved with standard axioms; `MediumPNT` `π - li` adapter (`P3-T5`) next. |
-| P3-M3 — Bit-cell crossing & integral assembly | Not started | Theorem 2(2) miss law `(1.14)` (Root 2) and Theorem 2(3) excess `(1.15)` (Root 3). |
+| P3-M2 — Ordinal cohort transfer & `MediumPNT` mass | Completed | `2K` cohort-transfer (`P3-T4`) and `MediumPNT` `π - li` + uniform interval/cohort-size bounds (`P3-T5`) proved with standard axioms. |
+| P3-M3 — Bit-cell crossing & integral assembly | In progress | `P3-T6` done; Theorem 2(2) miss law `(1.14)` (`P3-T7`, Root 2) next, then Theorem 2(3) excess `(1.15)` (`P3-T8`, Root 3). |
 | P3-M4 — Palomar verification & handoff | Not started | Colima NanoDa/Comparator, hosted `palomar-standard-v1`, Verso render, fidelity audit. |
 
 ## Tasks
@@ -21,7 +21,7 @@ Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declaratio
 | `P3-T2` Prove odd-semiprime irrationality & exact step count `(1.1)`–`(1.2)` | Completed | `FermatRank/ExactStep.lean` built with `0` warnings and standard axioms. |
 | `P3-T3` Prove exact prefix cutoff `q ≤ Q_ℓ(p)` `(1.11)` & ordinal `(5.1)` | Completed | `FermatRank/PrefixCutoff.lean` closes Root 1 (`fermatStep_and_prefixCutoff_iff`, standard axioms). |
 | `P3-T4` Prove finite `2K` ordinal cohort-comparison lemma | Completed | `FermatRank/CohortTransfer.lean` proves `cohort_symmDiff_card_le` with standard axioms. |
-| `P3-T5` Connect `MediumPNT` + partial summation for `π - li` | In progress | `FermatRank/CohortPrimeMass.lean` proves `θ(x) - x = O_B(x/(log x)^B)` from `MediumPNT` and `logIntegral` integration by parts; final `π - li` integral split remains. |
+| `P3-T5` Connect `MediumPNT` + partial summation for `π - li` | Completed | `FermatRank/CohortPrimeMass.lean` proves `π(⌊x⌋₊) - li(x) = O_B(x/(log x)^B)`, uniform interval `primeCount_Ico_sub_logIntegral_le`, `bitCellCohort_symmDiff_ref_le`, and `cohort_cards_lower_and_upper` (`0` warnings, standard axioms). |
 | `P3-T6` Prove bit-cell coordinate crossing `t_ℓ(α)` `(1.13)` & `(5.3)` | Completed | `FermatRank/BitCellCrossing.lean` proves `dEll ∈ [1,2)`, exact crossing `gEll ℓ (tEll ℓ α) = cStar*(1+α/ℓ)`, and `|vEll ℓ α - α| ≤ 66/ℓ` (standard axioms). |
 | `P3-T7` Assemble Theorem 2(2) miss law `(1.14)` (`Root 2`) | Pending | Owner: `FermatRank/MissLaw.lean`. |
 | `P3-T8` Assemble Theorem 2(3) post-window excess `(1.15)` (`Root 3`) | Pending | Owner: `FermatRank/PostWindowExcess.lean`. |

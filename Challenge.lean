@@ -132,8 +132,10 @@ def ExceptionalExcessTail : Prop :=
       let q := nthPrime (i + rankRule ℓ α p)
       |(q : ℝ) - (p : ℝ) - (rankRule ℓ α p : ℝ) * Real.log (p : ℝ)| ≤
         Real.sqrt Y / (ℓ : ℝ) ^ 3
-    let badSum : ℝ := ∑ i ∈ (bitCellCohort ℓ α).filter (fun i => ¬ good i),
+    let bad := (bitCellCohort ℓ α).filter (fun i => ¬ good i)
+    let badSum : ℝ := ∑ i ∈ bad,
       (postWindowExcess ℓ (nthPrime i) (nthPrime (i + rankRule ℓ α (nthPrime i))) : ℝ)
+    (bad.card : ℝ) ≤ C * ((bitCellCohort ℓ α).card : ℝ) / (ℓ : ℝ) ∧
     badSum ≤ C * ((bitCellCohort ℓ α).card : ℝ)
 
 /-- **Release-1 Root 1 (Unconditional exact Fermat step & prefix cutoff: (1.1), (1.2), (1.11), (5.1)).**
