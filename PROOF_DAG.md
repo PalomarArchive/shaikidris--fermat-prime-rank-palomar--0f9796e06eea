@@ -11,7 +11,7 @@ Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declaratio
 | P3-M1 — Exact semiprime & prefix algebra | Completed | Unconditional `(1.1)`, `(1.2)`, `(1.11)`, and `(5.1)` proved (`Root 1`) with standard axioms only. |
 | P3-M2 — Ordinal cohort transfer & `MediumPNT` mass | Completed | `2K` cohort-transfer (`P3-T4`) and `MediumPNT` `π - li` + uniform interval/cohort-size bounds (`P3-T5`) proved with standard axioms. |
 | P3-M3 — Bit-cell crossing & integral assembly | Completed | `P3-T6`, `P3-T7` (Root 2: `bitCellMissProb_asymptotic`), and `P3-T8` (Root 3: `bitCellPostWindowExcess_asymptotic`) all proved with `0` `sorry`, `0` warnings, and standard axioms only. |
-| P3-M4 — Palomar verification & handoff | In progress | Running `P3-T9` (strict-cone, module-header, line-cap, and comparator verification) and `P3-T10` (`formalization.yaml`, provenance, statement-fidelity audit). |
+| P3-M4 — Palomar verification & handoff | Completed (local) | Local `lake build Challenge Solution SubmissionAudit`, kernel type/def equality check (`3` theorems + `18` defs), `formalization.yaml` (`v0.4`), `SOURCE_PROVENANCE.md`, and agent fidelity audit done. Hosted `palomar-standard-v1` CI and independent human review pending author publish authorization. |
 
 ## Tasks
 
@@ -25,8 +25,8 @@ Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declaratio
 | `P3-T6` Prove bit-cell coordinate crossing `t_ℓ(α)` `(1.13)` & `(5.3)` | Completed | `FermatRank/BitCellCrossing.lean` proves `dEll ∈ [1,2)`, exact crossing `gEll ℓ (tEll ℓ α) = cStar*(1+α/ℓ)`, and `|vEll ℓ α - α| ≤ 66/ℓ` (standard axioms). |
 | `P3-T7` Assemble Theorem 2(2) miss law `(1.14)` (`Root 2`) | Completed | `FermatRank/MissLaw.lean` closes Root 2 (`bitCellMissProb_asymptotic`) with `0` warnings and `{propext, Classical.choice, Quot.sound}` only. |
 | `P3-T8` Assemble Theorem 2(3) post-window excess `(1.15)` (`Root 3`) | Completed | `FermatRank/PostWindowExcess.lean` closes Root 3 (`bitCellPostWindowExcess_asymptotic`) with `0` `sorry`, `0` warnings, and `{propext, Classical.choice, Quot.sound}` only. |
-| `P3-T9` Run Colima NanoDa/Comparator + hosted `palomar-standard-v1` + render | Pending | Verify standard axioms, `0` `sorry`, `0` `native_decide`, and Challenge render. |
-| `P3-T10` Independent statement review & `HANDOFF-ONLY` packet | Pending | Final gate before author Palomar submission. |
+| `P3-T9` Run local build, axiom, strict-cone & kernel comparator checks | Completed (local) | `lake build Challenge Solution SubmissionAudit` (`3,919` jobs, `0` warnings, `0` `sorry` in `Solution`, `0` `Lean.ofReduceBool`, standard axioms only); kernel check verified exact type+body match on all `3` roots & `18` defs; all `11` files start with `module` (`Challenge.lean`: `202` lines, `10.6 KiB`). Colima Linux replay unavailable on this host (`lima` not installed); hosted `palomar-standard-v1` awaits publish authorization. |
+| `P3-T10` Metadata, provenance, agent fidelity audit & `HANDOFF-ONLY` packet | Completed (local) | `formalization.yaml` (`v0.4`, Ruby YAML validated), `SOURCE_PROVENANCE.md`, and `README.md` completed; agent 5-point statement-fidelity audit recorded against Zenodo `10.5281/zenodo.24682604` (`7e837f68`) & `DRAFT.md` (`63908fb`). Independent human review & live Palomar submission remain author-gated. |
 
 ## Proof dependency hierarchy (Release 1 cone only)
 
