@@ -1,0 +1,69 @@
+name: Guarded Palomar full rehearsal
+on:
+  workflow_dispatch:
+    inputs:
+      execution_profile:
+        description: Approved Palomar execution profile with an available runner
+        required: true
+        type: choice
+        options:
+          - palomar-standard-v1
+          - palomar-namespace-16x32-v1
+          - palomar-namespace-32x64-v1
+          - palomar-aws-r7i-16xlarge-v1
+permissions:
+  contents: read
+jobs:
+  manifest_guard:
+    uses: ./.github/workflows/renderer-guard.yml
+  request_identity:
+    runs-on: ubuntu-latest
+    outputs:
+      request_id: ${{ steps.id.outputs.request_id }}
+      render_id: ${{ steps.id.outputs.render_id }}
+      challenge_sha256: ${{ steps.challenge.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: challenge
+        env:
+          EXPECTED_SOURCE: ${{ github.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SOURCE"
+          echo "sha256=$(sha256sum Challenge.lean | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - id: id
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          request_id=$(printf '%s:%s' "$RUN_ID" "$RUN_ATTEMPT" | sha256sum | cut -c1-12)
+          echo "request_id=$request_id" >> "$GITHUB_OUTPUT"
+          render_id=$(printf 'render:%s:%s' "$RUN_ID" "$RUN_ATTEMPT" | sha256sum | cut -c1-32)
+          echo "render_id=$render_id" >> "$GITHUB_OUTPUT"
+  full_verification:
+    needs: [manifest_guard, request_identity]
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      request_id: ${{ needs.request_identity.outputs.request_id }}
+      mode: full
+      execution_profile: ${{ inputs.execution_profile }}
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
+  challenge_render:
+    needs: [manifest_guard, request_identity, full_verification]
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      challenge_sha256: ${{ needs.request_identity.outputs.challenge_sha256 }}
+      request_id: ${{ needs.request_identity.outputs.render_id }}
+      execution_profile: ${{ inputs.execution_profile }}
+      challenge_path: Challenge.lean
+      solution_path: Solution.lean
+      comparator_config_path: comparator.json
+      lakefile_path: lakefile.toml
+      lean_toolchain_path: lean-toolchain

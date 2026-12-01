@@ -1,8 +1,18 @@
 # Source Provenance (`fermat-prime-rank-palomar`, Release 1)
 
+## Role / Repository / Commit
+
+| Role | Repository | Commit |
+| --- | --- | --- |
+| Authoritative substantive Lean source | `shaikidris/fermat-prime-rank-palomar` (local `/Users/shaiki/research/fermat-prime-rank-palomar`) | `HEAD` (self-contained substantive repository) |
+| Manuscript (Zenodo v1.0) | `hensel-digit-factoring` (`https://doi.org/10.5281/zenodo.24682604`) | `7e837f68` |
+| Manuscript (revised local draft) | `hensel-digit-factoring` (`DRAFT.md`) | `63908fb` |
+| Mathlib dependency pin | `leanprover-community/mathlib4` | `56a005855ea17e0b0958f73ec801ae140b0a1679` |
+| PNT+ dependency pin | `AlexKontorovich/PrimeNumberTheoremAnd` | `2c476fa6441c607096d93c8fc7ac0a227a655dae` |
+
 - **Manuscript:** Idris Ali Shaik, *Fermat's $\lceil \ell^2/64 \rceil$-wide search on $\ell$-bit semiprimes has critical prime-rank separation $\frac{\sqrt p}{\sqrt 2 \log 2}$ and limiting miss probability $\frac{1 - 2^{-\alpha/2}}{1 - 2^{-1/2}}$ at relative rank offset $\alpha/\ell$*.
-  - Zenodo DOI: `https://doi.org/10.5281/zenodo.24682604` (version 1.0, manuscript commit `7e837f68`).
-  - Local manuscript draft: `/Users/shaiki/research/hensel-digit-factoring/DRAFT.md` (commit `63908fb`).
+  - Zenodo DOI: `https://doi.org/10.5281/zenodo.24682604` (version 1.0).
+  - Local manuscript draft: `/Users/shaiki/research/hensel-digit-factoring/DRAFT.md`.
 - **Selected Release-1 Surface (`comparator.json`):**
   1. `FermatRank.fermatStep_and_prefixCutoff_iff` — unconditional exact Fermat step count `(1.1)`, step threshold `(1.2)`, prefix cutoff `(1.11)`, and ordinal prime-count equivalence `(5.1)`.
   2. `FermatRank.bitCellMissProb_asymptotic` — Theorem 2(2), equations `(1.13)`–`(1.14)` under `ShortIntervalPrimeGrid`.

@@ -69,6 +69,8 @@ automation:
       framework: Antigravity
       tool_setup: Local Lean 4 formalization, builds, and axiom audits.
   notes: >-
+    This repository (shaikidris/fermat-prime-rank-palomar) is the authoritative
+    substantive Lean 4 source for Release 1, rather than a thin wrapper.
     AI-assisted Lean 4 formalization; the author takes responsibility for the
     formalization and metadata. Challenge contains three deliberate theorem
     holes and imports Mathlib only; Solution imports PrimeNumberTheoremAnd
