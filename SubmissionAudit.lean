@@ -5,11 +5,13 @@ public import Lean.Util.CollectAxioms
 
 #print axioms FermatRank.fermatStep_and_prefixCutoff_iff
 #print axioms FermatRank.bitCellMissProb_asymptotic
+#print axioms FermatRank.bitCellPostWindowExcess_asymptotic
 
 open Lean Elab Command in
 run_cmd do
   for root in #[`FermatRank.fermatStep_and_prefixCutoff_iff,
-      `FermatRank.bitCellMissProb_asymptotic] do
+      `FermatRank.bitCellMissProb_asymptotic,
+      `FermatRank.bitCellPostWindowExcess_asymptotic] do
     let declaration ← liftCoreM <| getConstInfo root
     for used in declaration.type.getUsedConstants do
       if used.toString.startsWith (root.toString ++ "._proof_") then

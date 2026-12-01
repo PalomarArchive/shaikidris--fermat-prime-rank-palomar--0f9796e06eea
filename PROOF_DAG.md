@@ -10,8 +10,8 @@ Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declaratio
 | P3-M0 — Contract & `Challenge.lean` freeze | Completed | `fermat-prime-rank-palomar` scaffolded on `v4.35.0` + `mathlib@56a00585` + `PNT+@2c476fa6`; `Challenge.lean` compiles with `Mathlib` only. |
 | P3-M1 — Exact semiprime & prefix algebra | Completed | Unconditional `(1.1)`, `(1.2)`, `(1.11)`, and `(5.1)` proved (`Root 1`) with standard axioms only. |
 | P3-M2 — Ordinal cohort transfer & `MediumPNT` mass | Completed | `2K` cohort-transfer (`P3-T4`) and `MediumPNT` `π - li` + uniform interval/cohort-size bounds (`P3-T5`) proved with standard axioms. |
-| P3-M3 — Bit-cell crossing & integral assembly | In progress | `P3-T6` and `P3-T7` (Root 2: `bitCellMissProb_asymptotic`) proved with standard axioms; Theorem 2(3) excess `(1.15)` (`P3-T8`, Root 3) next. |
-| P3-M4 — Palomar verification & handoff | Not started | Colima NanoDa/Comparator, hosted `palomar-standard-v1`, Verso render, fidelity audit. |
+| P3-M3 — Bit-cell crossing & integral assembly | Completed | `P3-T6`, `P3-T7` (Root 2: `bitCellMissProb_asymptotic`), and `P3-T8` (Root 3: `bitCellPostWindowExcess_asymptotic`) all proved with `0` `sorry`, `0` warnings, and standard axioms only. |
+| P3-M4 — Palomar verification & handoff | In progress | Running `P3-T9` (strict-cone, module-header, line-cap, and comparator verification) and `P3-T10` (`formalization.yaml`, provenance, statement-fidelity audit). |
 
 ## Tasks
 
@@ -24,7 +24,7 @@ Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declaratio
 | `P3-T5` Connect `MediumPNT` + partial summation for `π - li` | Completed | `FermatRank/CohortPrimeMass.lean` proves `π(⌊x⌋₊) - li(x) = O_B(x/(log x)^B)`, uniform interval `primeCount_Ico_sub_logIntegral_le`, `bitCellCohort_symmDiff_ref_le`, and `cohort_cards_lower_and_upper` (`0` warnings, standard axioms). |
 | `P3-T6` Prove bit-cell coordinate crossing `t_ℓ(α)` `(1.13)` & `(5.3)` | Completed | `FermatRank/BitCellCrossing.lean` proves `dEll ∈ [1,2)`, exact crossing `gEll ℓ (tEll ℓ α) = cStar*(1+α/ℓ)`, and `|vEll ℓ α - α| ≤ 66/ℓ` (standard axioms). |
 | `P3-T7` Assemble Theorem 2(2) miss law `(1.14)` (`Root 2`) | Completed | `FermatRank/MissLaw.lean` closes Root 2 (`bitCellMissProb_asymptotic`) with `0` warnings and `{propext, Classical.choice, Quot.sound}` only. |
-| `P3-T8` Assemble Theorem 2(3) post-window excess `(1.15)` (`Root 3`) | Pending | Owner: `FermatRank/PostWindowExcess.lean`. |
+| `P3-T8` Assemble Theorem 2(3) post-window excess `(1.15)` (`Root 3`) | Completed | `FermatRank/PostWindowExcess.lean` closes Root 3 (`bitCellPostWindowExcess_asymptotic`) with `0` `sorry`, `0` warnings, and `{propext, Classical.choice, Quot.sound}` only. |
 | `P3-T9` Run Colima NanoDa/Comparator + hosted `palomar-standard-v1` + render | Pending | Verify standard axioms, `0` `sorry`, `0` `native_decide`, and Challenge render. |
 | `P3-T10` Independent statement review & `HANDOFF-ONLY` packet | Pending | Final gate before author Palomar submission. |
 

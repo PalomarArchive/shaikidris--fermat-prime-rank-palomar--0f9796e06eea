@@ -1,14 +1,16 @@
 module
 public import FermatRank.PrefixCutoff
 public import FermatRank.MissLaw
+public import FermatRank.PostWindowExcess
 @[expose] public section
 
 /-!
 # Palomar Solution Module for Fermat Prime Ranks (Release 1)
 
-Root 1 (`fermatStep_and_prefixCutoff_iff`) and Root 2 (`bitCellMissProb_asymptotic`)
-are proved with standard axioms only (`P3-T2`–`P3-T7`). Root 3 remains the final open
-obligation (`P3-T8` in `PROOF_DAG.md`).
+All three Release-1 selected roots of Theorem 2 (`fermatStep_and_prefixCutoff_iff`,
+`bitCellMissProb_asymptotic`, and `bitCellPostWindowExcess_asymptotic`) are proved
+with zero `sorry` and standard Lean/Mathlib axioms only (`propext`, `Classical.choice`,
+`Quot.sound`).
 -/
 
 namespace FermatRank
@@ -54,7 +56,7 @@ theorem bitCellPostWindowExcess_asymptotic
             ((α - 2 * (1 - (2 : ℝ) ^ (-α / 2)) / Real.log 2) /
              (1 - (2 : ℝ) ^ (-(1 : ℝ) / 2)))
         0 < (bitCellCohort ℓ α).card ∧
-        |meanU - mainTerm| ≤ C := by
-  sorry
+        |meanU - mainTerm| ≤ C :=
+  bitCellPostWindowExcess_asymptotic_proved hGrid hTail
 
 end FermatRank
