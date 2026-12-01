@@ -1,6 +1,8 @@
 module
 public import FermatRank.PrefixCutoff
 public import FermatRank.CohortTransfer
+public import FermatRank.CohortPrimeMass
+public import FermatRank.BitCellCrossing
 @[expose] public section
 
 /-!

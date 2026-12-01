@@ -21,8 +21,8 @@ Scope: **Release 1 formalizes Theorem 2 (the title theorem) only** (3 declaratio
 | `P3-T2` Prove odd-semiprime irrationality & exact step count `(1.1)`–`(1.2)` | Completed | `FermatRank/ExactStep.lean` built with `0` warnings and standard axioms. |
 | `P3-T3` Prove exact prefix cutoff `q ≤ Q_ℓ(p)` `(1.11)` & ordinal `(5.1)` | Completed | `FermatRank/PrefixCutoff.lean` closes Root 1 (`fermatStep_and_prefixCutoff_iff`, standard axioms). |
 | `P3-T4` Prove finite `2K` ordinal cohort-comparison lemma | Completed | `FermatRank/CohortTransfer.lean` proves `cohort_symmDiff_card_le` with standard axioms. |
-| `P3-T5` Connect `MediumPNT` + partial summation for `π - li` | Pending | Owner: `FermatRank/CohortPrimeMass.lean`. |
-| `P3-T6` Prove bit-cell coordinate crossing `t_ℓ(α)` `(1.13)` & `(5.3)` | Pending | Owner: `FermatRank/BitCellCrossing.lean`. |
+| `P3-T5` Connect `MediumPNT` + partial summation for `π - li` | In progress | `FermatRank/CohortPrimeMass.lean` proves `θ(x) - x = O_B(x/(log x)^B)` from `MediumPNT` and `logIntegral` integration by parts; final `π - li` integral split remains. |
+| `P3-T6` Prove bit-cell coordinate crossing `t_ℓ(α)` `(1.13)` & `(5.3)` | Completed | `FermatRank/BitCellCrossing.lean` proves `dEll ∈ [1,2)`, exact crossing `gEll ℓ (tEll ℓ α) = cStar*(1+α/ℓ)`, and `|vEll ℓ α - α| ≤ 66/ℓ` (standard axioms). |
 | `P3-T7` Assemble Theorem 2(2) miss law `(1.14)` (`Root 2`) | Pending | Owner: `FermatRank/MissLaw.lean`. |
 | `P3-T8` Assemble Theorem 2(3) post-window excess `(1.15)` (`Root 3`) | Pending | Owner: `FermatRank/PostWindowExcess.lean`. |
 | `P3-T9` Run Colima NanoDa/Comparator + hosted `palomar-standard-v1` + render | Pending | Verify standard axioms, `0` `sorry`, `0` `native_decide`, and Challenge render. |
