@@ -78,15 +78,17 @@ automation:
     and relies only on Lean's three standard axioms (propext, Classical.choice,
     Quot.sound).
 review:
-  status: Local Lean 4 build, axiom audit, and kernel Challenge-vs-Solution type/definition check passed; hosted palomar-standard-v1 CI and independent human review pending.
+  status: Mac build, snapshot audit, and Colima Linux aarch64 Comparator + 6-kernel paranoid check passed on 83a3c2d; hosted palomar-standard-v1 CI and independent human review pending.
   notes: >-
-    Strict Release-1 cone covering Theorem 2 only. Local lake build Challenge
-    Solution SubmissionAudit passed with 0 warnings, 0 sorry in Solution, 0
-    Lean.ofReduceBool, and standard axioms only. Local Linux Colima
-    NanoDa/Comparator replay was unavailable on this host (lima not installed);
-    hosted palomar-standard-v1 verification will run once the author authorizes
-    publishing the repository. Independent human statement-fidelity review
-    remains pending.
+    Strict Release-1 cone covering Theorem 2 only. On 83a3c2d, macOS and Colima
+    Linux aarch64 (profile palomar, Lean 4.35.0) builds passed with 0 warnings,
+    0 sorry in Solution, 0 Lean.ofReduceBool, and standard axioms only. Bundled
+    lake comparator --paranoid (--inadvisably-no-sandbox over cached Linux
+    packages) passed Lean paranoid, lean4lean (62,699 decls), nanoda, con-leche
+    (62,702 decls), con-ron (62,702 decls), and Lean default kernel ("Your
+    solution is okay!"). Sandboxed bwrap replay and hosted palomar-standard-v1
+    full + render workflows remain pending author authorization to run on
+    GitHub Actions; independent human statement-fidelity review remains pending.
   reviewers: []
 fidelity:
   divergences: >-
