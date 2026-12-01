@@ -1,15 +1,14 @@
 module
 public import FermatRank.PrefixCutoff
-public import FermatRank.CohortTransfer
-public import FermatRank.CohortPrimeMass
-public import FermatRank.BitCellCrossing
+public import FermatRank.MissLaw
 @[expose] public section
 
 /-!
 # Palomar Solution Module for Fermat Prime Ranks (Release 1)
 
-Root 1 (`fermatStep_and_prefixCutoff_iff`) is proved unconditionally with standard axioms only
-(`P3-T2`, `P3-T3`). Roots 2 and 3 remain tracked open obligations (`P3-T5`–`P3-T8` in `PROOF_DAG.md`).
+Root 1 (`fermatStep_and_prefixCutoff_iff`) and Root 2 (`bitCellMissProb_asymptotic`)
+are proved with standard axioms only (`P3-T2`–`P3-T7`). Root 3 remains the final open
+obligation (`P3-T8` in `PROOF_DAG.md`).
 -/
 
 namespace FermatRank
@@ -39,8 +38,8 @@ theorem bitCellMissProb_asymptotic
           (logIntegral Y - logIntegral (Y / Real.sqrt 2))
         0 < (bitCellCohort ℓ α).card ∧
         |prob - liRatio| ≤ C_A / (ℓ : ℝ) ^ A ∧
-        |prob - phiCell α| ≤ C_1 / (ℓ : ℝ) := by
-  sorry
+        |prob - phiCell α| ≤ C_1 / (ℓ : ℝ) :=
+  bitCellMissProb_asymptotic_proved hGrid A
 
 theorem bitCellPostWindowExcess_asymptotic
     (hGrid : ShortIntervalPrimeGrid) (hTail : ExceptionalExcessTail) :
