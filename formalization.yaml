@@ -5,23 +5,24 @@ project:
     prime-rank separation sqrt(p)/(sqrt(2) log 2) and limiting miss
     probability (1 - 2^(-alpha/2))/(1 - 2^(-1/2)) at relative rank offset alpha/l
   description: >-
-    Formalizes Theorem 2 (the title theorem) of the paper on Fermat
-    factorization with prime-rank separation on l-bit semiprimes N = p_i p_{i+k}.
-    First, unconditionally for every odd semiprime 2 < p < q with
-    2^(l-1) <= p*q < 2^l (l >= 4), we prove the exact parity-compatible step
-    count T(p, q) = 1 + floor((sqrt(q) - sqrt(p))^2 / 4), the exact prefix-cutoff
-    equivalence for the ceil(l^2/64)-wide scan window through Q_l(p), and the
-    ordinal prime-counting equivalence k <= pi(Q_l(p)) - pi(p). Second, under
-    the explicit short-interval prime-grid hypothesis ShortIntervalPrimeGrid,
-    for every fixed A : Nat and uniformly for alpha in [0, 1], we prove that the
-    exact l-bit cohort S_l(alpha) at rank k = floor(c_*(1 + alpha/l) sqrt(p))
-    (c_* = 1/(sqrt(2) log 2)) is nonempty and its miss probability matches the
-    logarithmic-integral ratio at the mod-64 shifted crossing v_l(alpha) up to
-    O_A(l^(-A)) and the limiting law (1 - 2^(-alpha/2))/(1 - 2^(-1/2)) up to
-    O(l^(-1)). Third, under ShortIntervalPrimeGrid and ExceptionalExcessTail,
-    we prove that the mean post-window excess E_l[U] on S_l(alpha) equals
-    (l/64) * ((alpha - 2*(1 - 2^(-alpha/2))/log 2)/(1 - 2^(-1/2))) + O(1)
-    uniformly for alpha in [0, 1].
+    Formalizes all three numbered main theorems (Theorems 1, 2, and 3) of the
+    manuscript on Fermat factorization with prime-rank separation on semiprimes
+    N = p_i p_{i+k}. Theorem 1 (theorem_1_prime_rank_spectrum) covers untruncated
+    mean work and excess moments across subcritical ranks (including (1.5)
+    through r_0 = 686463397/553137712, the explicit RH-sharpened O(K X^-1 (log X)^3
+    log log X) bound, two-gap moments (1.5a) through K <= X^(1/20), bounded-rank
+    mean excess O(X^(-259/300+eps)), and r-th mean convergence), discrete
+    step-ladder ranks (1.6), and logarithmic and power-rank regimes (1.7)-(1.8).
+    Theorem 2 (theorem_2_bit_cell_phase_transition) establishes the exact step
+    count and prefix cutoff Q_l(p) (1.1)-(1.2), (1.11), unordered dyadic
+    prime-pair coverage (1.12), mod-64 quantization (1.13), uniform li-ratio and
+    limiting miss-probability laws together with critical (alpha = 0),
+    fixed-coefficient opposite-phase, moving-coefficient, and exact-critical
+    decay (1.14), and post-window mean excess and critical decay (1.15).
+    Theorem 3 (theorem_3_simultaneous_prediction_and_restart) proves moving-window
+    bad-set measure and count bounds and vanishing bad fractions (1.16) together
+    with worst-case restart moments, adaptive mean work, and Markov tails through
+    r_0 (1.17).
   authors:
     - name: Idris Ali Shaik
       orcid: 0009-0009-9699-9712
@@ -42,63 +43,86 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: >-
-      Theorem 2 (equations (1.1), (1.2), (1.11), (1.13)-(1.15), and (5.1)-(5.3))
-      of Zenodo version 1.0 (manuscript source commit 7e837f68; revised draft
-      63908fb in hensel-digit-factoring). Theorem 1 (1.5)-(1.8), Theorem 2(1)
-      (1.12), Propositions 1 and 2, the quadratic-residue center filter, the
-      moving-coefficient corollary, Theorem 3 (1.16)-(1.18), Section 5.3 block
-      certificate, and Appendices A-B are outside the Release 1 Comparator
-      surface.
+      Theorems 1, 2, and 3 (equations (1.1)-(1.2), (1.5), (1.5a), (1.6)-(1.8),
+      (1.11)-(1.17)) of the strengthened manuscript draft
+      (hensel-digit-factoring/DRAFT.md, SHA-256
+      2beabe3d170435be6f5f91b4d1aa74dd028fde5c29dea52999804198998a621c,
+      repository commit 6624f372cfc1ef15c0be18c6ee6f51a82fe94763; Zenodo v1.0
+      DOI 10.5281/zenodo.24682604). Propositions 1-2, the quadratic-residue
+      center filter, Section 5.3 certificate, and Appendices A-B are outside
+      the three-theorem Comparator surface.
+related_formalizations:
+  - id: https://github.com/lsernau/grh-lean
+    relationship: builds-on
+    note: >-
+      Builds on the compact Lean 4 proof of the Riemann Hypothesis and Dirichlet
+      GRH (lsernau/grh-lean@72fead102f663d5c7a407964a13dc0cf9d977207, Apache-2.0;
+      Levent Alpoge's proof with Claude) via a pinned Lean v4.35.0 module-system
+      port (shaikidris/grh-compact-module@64fc79cabad3, 794 modules, preserving Statements.lean and Main.lean theorem types
+      verbatim and renaming one colliding internal definition nabla -> borelNabla
+      for compatibility with PrimeNumberTheoremAnd).
+  - id: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd
+    relationship: builds-on
+    note: >-
+      Pinned at 2c476fa6441c607096d93c8fc7ac0a227a655dae for MediumPNT,
+      contour-integration, and zeta-bound primitives.
 classification:
   arxiv: [math.NT]
   msc2020: ["11Y05", "11N05", "11M26"]
 status:
   scope: >-
-    The three Theorem 2 declarations selected by comparator.json: the
-    unconditional exact Fermat step and prefix-cutoff equivalence
-    (fermatStep_and_prefixCutoff_iff), the bit-cell miss probability asymptotic
-    (bitCellMissProb_asymptotic), and the expected post-window excess
-    asymptotic (bitCellPostWindowExcess_asymptotic).
+    All three numbered main theorems selected by comparator.json:
+    FermatRank.theorem_1_prime_rank_spectrum,
+    FermatRank.theorem_2_bit_cell_phase_transition, and
+    FermatRank.theorem_3_simultaneous_prediction_and_restart.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
     - method: agent
       models: [Gemini]
       framework: Antigravity
-      tool_setup: Local Lean 4 formalization, builds, and axiom audits.
+      tool_setup: >-
+        Local Lean 4 formalization, module-system porting of the shared GRH
+        dependency, strict-cone assembly, axiom audits, and Comparator replay.
+    - method: agent
+      models: [GPT-6]
+      framework: Codex
+      tool_setup: >-
+        Local Lean 4 proof development for the strengthened Theorems 1-3
+        analytic modules, restarts, and verification tooling.
   notes: >-
     This repository (shaikidris/fermat-prime-rank-palomar) is the authoritative
-    substantive Lean 4 source for Release 1, rather than a thin wrapper.
+    substantive Lean 4 source for Theorems 1-3, rather than a thin wrapper.
     AI-assisted Lean 4 formalization; the author takes responsibility for the
     formalization and metadata. Challenge contains three deliberate theorem
-    holes and imports Mathlib only; Solution imports PrimeNumberTheoremAnd
-    (MediumPNT) for the prime-counting error pi(x) - li(x) = O_B(x/(log x)^B)
-    and relies only on Lean's three standard axioms (propext, Classical.choice,
-    Quot.sound).
+    holes and imports Mathlib only; Solution imports PrimeNumberTheoremAnd and
+    the module-ported GRH dependency (Apache-2.0, originally authored by Levent
+    Alpoge with Claude) and relies strictly on Lean's three standard axioms
+    (propext, Classical.choice, Quot.sound).
 review:
-  status: Mac build, snapshot audit, and Colima Linux aarch64 Comparator + 6-kernel paranoid check passed on 83a3c2d; hosted palomar-standard-v1 CI and independent human review pending.
+  status: Local macOS 4-kernel Comparator verification passed (Lean default, con-ron, leanchecker-paranoid, NanoDa); hosted Linux palomar-standard-v1 CI and independent human review pending.
   notes: >-
-    Strict Release-1 cone covering Theorem 2 only. On 83a3c2d, macOS and Colima
-    Linux aarch64 (profile palomar, Lean 4.35.0) builds passed with 0 warnings,
-    0 sorry in Solution, 0 Lean.ofReduceBool, and standard axioms only. Bundled
-    lake comparator --paranoid (--inadvisably-no-sandbox over cached Linux
-    packages) passed Lean paranoid, lean4lean (62,699 decls), nanoda, con-leche
-    (62,702 decls), con-ron (62,702 decls), and Lean default kernel ("Your
-    solution is okay!"). Sandboxed bwrap replay and hosted palomar-standard-v1
-    full + render workflows remain pending author authorization to run on
-    GitHub Actions; independent human statement-fidelity review remains pending.
+    Strict 844-file proof cone covering Theorems 1-3 linked against grh-compact-module@64fc79cabad3.
+    Local Lean v4.35.0 verification passed with zero sorry, standard axioms only
+    ([propext, Classical.choice, Quot.sound]), zero source_requirements issues,
+    and 4-kernel replay on the 5,017.4 MiB Solution export (SHA-256 eb0cccc4...):
+    lake comparator (25m32s, 7.19 GiB RSS), con-ron --verified --jobs=1 (210,073
+    declarations accepted in 5m04s, 6.92 GiB RSS), leanchecker-paranoid (27m36s,
+    8.09 GiB RSS), and advisory nanoda_bin (8m25s, 7.33 GiB RSS); overall peak RSS
+    9.56 GiB. Hosted Linux palomar-standard-v1 CI and independent human review
+    remain pending.
   reviewers: []
 fidelity:
   divergences: >-
-    The analytic short-interval prime-grid input (5.2) (proved in the paper
-    from Huxley/Ingham/Matomaki-Radziwill/RH mean-square short-interval
-    estimates) is stated explicitly as ShortIntervalPrimeGrid, and the
-    exceptional-tail bound for post-window excess on non-grid starts is stated
-    explicitly as ExceptionalExcessTail. The asymptotic prime-counting input
-    pi(x) - li(x) = O_B(x/(log x)^B) is proved unconditionally from
-    PrimeNumberTheoremAnd.MediumPNT via partial summation. The integral in
-    Theorem 2(3) is evaluated directly via an l-slice Riemann sum, summation by
-    parts, and geometric-series bounds. Theorem 1, Theorem 2(1), Propositions
-    1-2, Theorem 3, and Appendices A-B are excluded from Release 1.
+    The manuscript proves Theorems 1-3 unconditionally using Huxley/Ingham/
+    Matomaki-Radziwill short-interval prime-gap and zero-density estimates.
+    This formalization discharges those analytic prime-distribution inputs via
+    the linked Lean 4 proof of the Riemann Hypothesis (Main.riemannHypothesis
+    from the module-ported grh-compact dependency), yielding the identical
+    unconditional theorem statements in Challenge.lean (while retaining the
+    explicit RiemannHypothesis -> clause of equation (1.5) verbatim).
+    Propositions 1-2, the quadratic-residue center filter, Section 5.3
+    certificate, and Appendices A-B are outside the selected three-theorem
+    Comparator surface.

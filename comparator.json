@@ -2,10 +2,14 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "FermatRank.fermatStep_and_prefixCutoff_iff",
-    "FermatRank.bitCellMissProb_asymptotic",
-    "FermatRank.bitCellPostWindowExcess_asymptotic"
+    "FermatRank.theorem_1_prime_rank_spectrum",
+    "FermatRank.theorem_2_bit_cell_phase_transition",
+    "FermatRank.theorem_3_simultaneous_prediction_and_restart"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

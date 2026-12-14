@@ -43,22 +43,22 @@ jobs:
           echo "render_id=$render_id" >> "$GITHUB_OUTPUT"
   full_verification:
     needs: [manifest_guard, request_identity]
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
       request_id: ${{ needs.request_identity.outputs.request_id }}
       mode: full
       execution_profile: ${{ inputs.execution_profile }}
       options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
   challenge_render:
     needs: [manifest_guard, request_identity, full_verification]
-    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@351a8fde2398f75215fc3e4ada37061d0ef4f151
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/render-challenge.yml@e54accd4d2753bddebc7a485cad6f6ca73ec6df5
     with:
       repository: ${{ github.repository }}
       commit: ${{ github.sha }}
-      pipeline_commit: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+      pipeline_commit: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
       challenge_sha256: ${{ needs.request_identity.outputs.challenge_sha256 }}
       request_id: ${{ needs.request_identity.outputs.render_id }}
       execution_profile: ${{ inputs.execution_profile }}

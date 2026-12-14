@@ -7,11 +7,13 @@ import subprocess
 import sys
 from pathlib import Path
 
-RENDERER = '351a8fde2398f75215fc3e4ada37061d0ef4f151'
-VERSO = '304b8561790c50222551c937ce02928df0d5b445'
+RENDERER = 'e54accd4d2753bddebc7a485cad6f6ca73ec6df5'
+VERSO = '5136a4b205444dd987fe9fd45706b95b81feeaac'
+
 
 def git(path, *args):
     return subprocess.check_output(['git', '-C', str(path), *args], text=True).strip()
+
 
 def checked_tree(path, expected=None):
     path = path.resolve(strict=True)
@@ -23,8 +25,10 @@ def checked_tree(path, expected=None):
         raise RuntimeError(f'unexpected commit at {path}: {commit}')
     return commit
 
+
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
 
 def main():
     p = argparse.ArgumentParser()
@@ -51,18 +55,28 @@ def main():
         raise RuntimeError(f'renderer resolves Verso {resolved_verso}, checkout is {verso_commit}')
     src_manifest = a.source / 'lake-manifest.json'
     verso_manifest = a.verso / 'lake-manifest.json'
-    merged = merge_renderer_manifest(json.loads(src_manifest.read_text()),
-        json.loads(verso_manifest.read_text()), verso_commit,
-        source_project=a.source.resolve(), source_repository=a.source.resolve())
-    receipt = {'status': 'pass', 'source_commit': source_commit,
-        'renderer_commit': renderer_commit, 'verso_commit': verso_commit,
-        'lean_toolchain': toolchain, 'source_manifest_sha256': digest(src_manifest),
+    merged = merge_renderer_manifest(
+        json.loads(src_manifest.read_text()),
+        json.loads(verso_manifest.read_text()),
+        verso_commit,
+        source_project=a.source.resolve(),
+        source_repository=a.source.resolve(),
+    )
+    receipt = {
+        'status': 'pass',
+        'source_commit': source_commit,
+        'renderer_commit': renderer_commit,
+        'verso_commit': verso_commit,
+        'lean_toolchain': toolchain,
+        'source_manifest_sha256': digest(src_manifest),
         'verso_manifest_sha256': digest(verso_manifest),
         'challenge_sha256': digest(a.source / 'Challenge.lean'),
-        'merged_package_count': len(merged['packages'])}
+        'merged_package_count': len(merged['packages']),
+    }
     a.receipt.parent.mkdir(parents=True, exist_ok=True)
     a.receipt.write_text(json.dumps(receipt, indent=2) + '\n')
     print(json.dumps(receipt, indent=2))
+
 
 if __name__ == '__main__':
     try:

@@ -1,17 +1,18 @@
 module
 public import Solution
 public import Lean.Util.CollectAxioms
+
 @[expose] public section
 
-#print axioms FermatRank.fermatStep_and_prefixCutoff_iff
-#print axioms FermatRank.bitCellMissProb_asymptotic
-#print axioms FermatRank.bitCellPostWindowExcess_asymptotic
+#print axioms FermatRank.theorem_1_prime_rank_spectrum
+#print axioms FermatRank.theorem_2_bit_cell_phase_transition
+#print axioms FermatRank.theorem_3_simultaneous_prediction_and_restart
 
 open Lean Elab Command in
 run_cmd do
-  for root in #[`FermatRank.fermatStep_and_prefixCutoff_iff,
-      `FermatRank.bitCellMissProb_asymptotic,
-      `FermatRank.bitCellPostWindowExcess_asymptotic] do
+  for root in #[`FermatRank.theorem_1_prime_rank_spectrum,
+      `FermatRank.theorem_2_bit_cell_phase_transition,
+      `FermatRank.theorem_3_simultaneous_prediction_and_restart] do
     let declaration ← liftCoreM <| getConstInfo root
     for used in declaration.type.getUsedConstants do
       if used.toString.startsWith (root.toString ++ "._proof_") then

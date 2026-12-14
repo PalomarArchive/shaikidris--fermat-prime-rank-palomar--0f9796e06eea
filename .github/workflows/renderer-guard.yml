@@ -16,12 +16,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PalomarRegistry/PalomarSubmission
-          ref: 351a8fde2398f75215fc3e4ada37061d0ef4f151
+          ref: e54accd4d2753bddebc7a485cad6f6ca73ec6df5
           path: renderer
       - uses: actions/checkout@v4
         with:
-          repository: leanprover/verso
-          ref: 304b8561790c50222551c937ce02928df0d5b445
+          repository: PalomarRegistry/verso
+          ref: 5136a4b205444dd987fe9fd45706b95b81feeaac
           path: verso
       - uses: actions/setup-python@v5
         with:
