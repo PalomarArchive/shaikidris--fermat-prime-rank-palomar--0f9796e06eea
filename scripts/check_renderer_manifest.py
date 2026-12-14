@@ -47,7 +47,9 @@ def main():
     renderer_commit = checked_tree(a.renderer, RENDERER)
     verso_commit = checked_tree(a.verso, VERSO)
     sys.dont_write_bytecode = True
+    from check_editorial import check_candidate
     sys.path.insert(0, str(a.renderer.resolve()))
+    editorial = check_candidate(a.source, source_commit, renderer_commit)
     from scripts.render_challenge import merge_renderer_manifest, toolchain_verso_commit
     toolchain = (a.source / 'lean-toolchain').read_text().strip()
     resolved_verso = toolchain_verso_commit(toolchain)
@@ -72,6 +74,7 @@ def main():
         'verso_manifest_sha256': digest(verso_manifest),
         'challenge_sha256': digest(a.source / 'Challenge.lean'),
         'merged_package_count': len(merged['packages']),
+        'editorial': editorial,
     }
     a.receipt.parent.mkdir(parents=True, exist_ok=True)
     a.receipt.write_text(json.dumps(receipt, indent=2) + '\n')

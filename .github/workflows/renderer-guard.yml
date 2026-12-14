@@ -1,4 +1,4 @@
-name: Renderer manifest guard
+name: Editorial review and renderer manifest checks
 on:
   workflow_dispatch:
   workflow_call:
@@ -27,7 +27,9 @@ jobs:
         with:
           python-version: '3.13'
       - run: python -m pip install PyYAML==6.0.3
-      - name: Run pinned renderer manifest merge
+      - name: Test review safeguards
+        run: python -B candidate/scripts/test_editorial.py -v
+      - name: Check reviewed statements, metadata and renderer manifests
         env:
           EXPECTED_SOURCE: ${{ github.sha }}
         run: >-
